@@ -188,6 +188,27 @@ export const sponsors: Sponsor[] = [
     },
   },
 
+  {
+    id: "x6ai",
+    name: "x6.ai",
+    badge: "X6",
+    logo: "/sponsors/logo-x6ai.jpg",
+    url: "https://console.x6.ai/register?code=LYdU2794",
+    tier: "standard",
+    since: "2026-11",
+    tagline: {
+      zh: "一个 Key 直连 100+ 模型",
+      en: "One API key for 100+ models",
+    },
+    description: {
+      zh: "x6.ai 一个 Key 直连 Claude、GPT、Gemini、Grok 及国产主流模型等 100+ 模型，缓存命中保底 91%。客户端一键下载登录、免配置，会员 $5/月起，支持支付宝、Visa、万事达。通过专属链接注册，送 8 折、9 折优惠券。",
+      en: "One x6.ai key gives you access to over 100 models, including Claude, GPT, Gemini, Grok and leading Chinese models. x6.ai guarantees a cache hit rate of at least 91%. Download the client and sign in to get started. Membership starts at $5 per month, payable by Alipay, Visa or Mastercard. Sign up through our link to receive 20% and 10% discount coupons.",
+    },
+    perk: {
+      zh: "通过专属链接注册，送 8 折、9 折优惠券",
+      en: "Sign up through our link for 20% and 10% discount coupons",
+    },
+  },
 ];
 
 export function sponsorsByTier(tier: SponsorTier) {

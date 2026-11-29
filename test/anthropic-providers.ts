@@ -160,20 +160,20 @@ test('AICodeMirror 下架：CLI 中转预设与返利链接一并摘除', () => 
 
 test('官网赞助商页：旗舰打头；已下架的不再出现', () => {
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids.join(',') === 'apinebula,cubence,shengsuanyun,astraflow,apixo,beichenapi', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
+  assert(ids.join(',') === 'apinebula,cubence,shengsuanyun,astraflow,apixo,beichenapi,x6ai', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
   // 下架就要摘干净：赞助商页是"谁在付钱"的名单，留着等于替已经结束的合作继续曝光
   for (const gone of DELISTED) {
     assert(!ids.includes(gone), `${gone} 赞助已下架，不该还在官网赞助商页：${ids.join(' → ')}`);
   }
 });
 
-test('官网赞助商页：最新上架的赞助商排最后一张卡（当前=北辰 API）', () => {
+test('官网赞助商页：最新上架的赞助商排最后一张卡（当前=x6.ai）', () => {
   // 惯例：新赞助商上架时排末位（LanoX→胜算云→APIMart→秘塔→PackyCode→Fluxion AI 均如此）。
   // 每次上架新赞助商后同步更新这里的末位 id——这条测试的职责是防"顺序被无意打乱"，
   // 不是阻止正常上架。
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids[ids.length - 1] === 'beichenapi', `末位应为 beichenapi（最新上架），实际顺序：${ids.join(' → ')}`);
-  assert(ids.indexOf('apixo') === ids.length - 2, 'APIXO 应紧邻北辰 API');
+  assert(ids[ids.length - 1] === 'x6ai', `末位应为 x6ai（最新上架），实际顺序：${ids.join(' → ')}`);
+  assert(ids.indexOf('beichenapi') === ids.length - 2, '北辰 API 应紧邻 x6.ai');
 });
 
 test('CLI 中转商卡片按实际端点写"支持哪几个 CLI"，不写死三个', () => {
