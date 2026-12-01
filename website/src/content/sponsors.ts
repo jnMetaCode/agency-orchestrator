@@ -73,6 +73,27 @@ export const sponsors: Sponsor[] = [
     couponCode: "agent",
   },
   {
+    id: "modelgo",
+    name: "ModelGo",
+    badge: "MG",
+    logo: "/sponsors/logo-modelgo.svg",
+    logoShape: "wide",
+    url: "https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=website&campaign_id=agency-agents-zh&ad_group_id=website",
+    tier: "standard",
+    tagline: {
+      zh: "企业级大模型 API 平台，兼容 OpenAI 与 Anthropic 协议",
+      en: "Enterprise AI model API compatible with OpenAI and Anthropic protocols",
+    },
+    description: {
+      zh: "ModelGo 是稳定的企业级 AI 大模型 API 平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等最新主流模型，兼容 OpenAI 与 Anthropic 协议。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。",
+      en: "ModelGo gives teams access to Claude, GPT, Gemini and DeepSeek with one API key. It supports the OpenAI and Anthropic API protocols. Teams can review individual charges, monitor usage in a dashboard, and set budgets and spending caps.",
+    },
+    perk: {
+      zh: "注册即享 6 折 DeepSeek V4.1 Flash，首次充值可享 25 美元奖励。",
+      en: "Register for 40% off DeepSeek V4.1 Flash and receive a $25 bonus on your first top-up.",
+    },
+  },
+  {
     id: "cubence",
     name: "Cubence",
     badge: "CB",
