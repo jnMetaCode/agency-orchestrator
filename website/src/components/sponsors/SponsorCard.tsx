@@ -104,6 +104,10 @@ export function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
         </span>
       )}
 
+      {s.enterpriseAccess && (
+        <p className="text-xs leading-relaxed text-muted-foreground">{s.enterpriseAccess[lang]}</p>
+      )}
+
       <div className="invisible absolute left-0 top-full z-20 mt-2 w-full rounded-xl border border-border/70 bg-background/95 p-4 text-sm leading-relaxed text-foreground opacity-0 shadow-xl backdrop-blur-xl transition-all group-hover:visible group-hover:opacity-100">
         {s.description[lang]}
       </div>

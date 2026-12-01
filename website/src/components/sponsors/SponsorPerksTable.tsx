@@ -57,7 +57,10 @@ export function SponsorPerksTable() {
                     <span className="text-base font-medium">{sp.name}</span>
                   </span>
                 </td>
-                <td className="px-5 py-3.5 text-muted-foreground">{sp.perk?.[lang] ?? sp.tagline[lang]}</td>
+                <td className="px-5 py-3.5 text-muted-foreground">
+                  {sp.perk?.[lang] ?? sp.tagline[lang]}
+                  {sp.enterpriseAccess && <p className="mt-1">{sp.enterpriseAccess[lang]}</p>}
+                </td>
                 <td className="px-5 py-3.5">
                   {sp.couponCode ? (
                     <span className="inline-flex items-center gap-1 rounded-lg border border-dashed border-border bg-muted/40 px-2 py-1 font-mono text-xs">

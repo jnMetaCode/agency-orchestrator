@@ -31,6 +31,7 @@ export interface Sponsor {
   tagline: LocalizedText;
   description: LocalizedText;
   perk?: LocalizedText;
+  enterpriseAccess?: LocalizedText;
   /** 旗舰大屏卡片的 CTA 按钮文案，缺省时退回 tagline */
   perkCta?: LocalizedText;
   couponCode?: string;
@@ -133,12 +134,16 @@ export const sponsors: Sponsor[] = [
       en: "By UCloud · one platform for video generation and 200+ AI models",
     },
     description: {
-      zh: "感谢星图 AstraFlow 赞助本项目！星图由上市公司 UCloud 出品，聚合 MiniMax-H3、Seedance 2.5 等主流视频生成模型，以及 DeepSeek、Kimi、Qwen、GLM、GPT、Claude 等 200+ 大模型，文案与视频生成一个平台全搞定，无需多端注册、多处对接。新模型上线当天即可接入，支持按 Key 级别计费，调用明细全程可查。通过本项目专属推广链接注册，即可领取 50 元算力金，开箱即用！",
-      en: "Thanks to AstraFlow for sponsoring this project! Built by publicly listed UCloud, AstraFlow brings together video generation models such as MiniMax-H3 and Seedance 2.5, plus 200+ AI models including DeepSeek, Kimi, Qwen, GLM, GPT and Claude. Generate text and video on one platform without managing multiple registrations and integrations. Access new models on launch day, with per-key billing and transparent usage records. Register through our exclusive link to claim ¥50 in compute credit and get started!",
+      zh: "感谢星图 AstraFlow 赞助本项目！星图由上市公司 UCloud 出品，聚合 MiniMax-H3、Seedance 2.5 等主流视频生成模型，以及 DeepSeek、Kimi、Qwen、GLM、GPT、Claude 等 200+ 大模型，文案与视频生成一个平台全搞定，无需多端注册、多处对接。新模型上线当天即可接入，支持按 Key 级别计费，调用明细全程可查。通过本项目专属推广链接注册，即可领取 25 元算力金，开箱即用！",
+      en: "Thanks to AstraFlow for sponsoring this project! Built by publicly listed UCloud, AstraFlow brings together video generation models such as MiniMax-H3 and Seedance 2.5, plus 200+ AI models including DeepSeek, Kimi, Qwen, GLM, GPT and Claude. Generate text and video on one platform without managing multiple registrations and integrations. Access new models on launch day, with per-key billing and transparent usage records. Register through our exclusive link to claim ¥25 in compute credit and get started!",
     },
     perk: {
-      zh: "专属链接注册，领取 50 元算力金",
-      en: "Register via our link to claim ¥50 in compute credit",
+      zh: "专属链接注册，领取 25 元算力金",
+      en: "Register via our link to claim ¥25 in compute credit",
+    },
+    enterpriseAccess: {
+      zh: "企业接入｜完成企业认证后，如有前沿模型的接入需求，可联系平台咨询具体事项。",
+      en: "Enterprise access · After verifying your company, contact AstraFlow to discuss access to frontier models.",
     },
   },
   {

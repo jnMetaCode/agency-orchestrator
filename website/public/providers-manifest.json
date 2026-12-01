@@ -51,7 +51,7 @@
     ]
   },
   "version": 2,
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-01",
   "providers": [],
   "relayPresets": [
     {
@@ -112,7 +112,7 @@
     {
       "providerId": "astraflow",
       "name": "星图 AstraFlow",
-      "bonus": "专属链接注册领 50 元算力金",
+      "bonus": "专属链接注册领 25 元算力金",
       "url": "https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh"
     },
     {
