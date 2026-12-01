@@ -2755,7 +2755,11 @@ app.post('/api/test-provider', async (req, res) => {
       const spec = API_PROVIDER_MAP[provider];
       const remote = remoteProviderSpec(provider);
       const base = normalizeBaseUrl((typeof overrideBase === 'string' && overrideBase.trim()) || saved.baseUrl || (spec && process.env[spec.envBase]) || spec?.defaultBaseUrl || remote?.baseUrl || process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1');
-      const selectedModel = (typeof overrideModel === 'string' && overrideModel.trim()) || saved.model || spec?.defaultModel || remote?.defaultModel || 'gpt-4o-mini';
+      const configuredModel = (typeof overrideModel === 'string' && overrideModel.trim()) || saved.model || spec?.defaultModel || remote?.defaultModel;
+      if (!configuredModel && (provider === 'modelgo' || provider === 'x6ai')) {
+        return res.json({ ok: false, error: '请先获取模型列表并选择一个聊天模型，再测试连接。' });
+      }
+      const selectedModel = configuredModel || 'gpt-4o-mini';
       let model = selectedModel;
       // 胜算云把图片/视频/音频模型放在独立多媒体目录；这些模型不支持 chat/completions。
       // “测试连接”测的是 key + base 的连通性，不应拿用户选中的图片模型硬撞聊天端点后误报配置失败。

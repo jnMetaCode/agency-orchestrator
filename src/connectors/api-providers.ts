@@ -26,6 +26,8 @@ export interface ApiProviderSpec {
 export const CLAUDE_DEFAULT_MODEL = 'claude-sonnet-5';
 
 export const API_PROVIDERS: ApiProviderSpec[] = [
+  { id: 'modelgo', envKey: 'MODELGO_API_KEY', envBase: 'MODELGO_BASE_URL', defaultBaseUrl: 'https://api.modelgo.ai/v1' },
+  { id: 'x6ai', envKey: 'X6AI_API_KEY', envBase: 'X6AI_BASE_URL', defaultBaseUrl: 'https://api.x6.ai/v1' },
   { id: 'beichenapi', envKey: 'BEICHENAPI_API_KEY', envBase: 'BEICHENAPI_BASE_URL', defaultBaseUrl: 'https://api.beichenapi.com/v1', defaultModel: 'gpt-6.1-sol' },
   { id: 'deepseek', envKey: 'DEEPSEEK_API_KEY', envBase: 'DEEPSEEK_BASE_URL', defaultBaseUrl: 'https://api.deepseek.com/v1', defaultModel: 'deepseek-chat' },
   { id: 'openai', envKey: 'OPENAI_API_KEY', envBase: 'OPENAI_BASE_URL', defaultBaseUrl: 'https://api.openai.com/v1', defaultModel: 'gpt-5.5' },

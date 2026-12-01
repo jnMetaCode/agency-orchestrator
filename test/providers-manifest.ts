@@ -67,8 +67,14 @@ test('所有地址都是 https（服务端会按此过滤，写成 http 等于�
   }
 });
 
-test('增量上架的 id 不能覆盖内置 provider（服务端会拒，这里提前拦）', () => {
+test('旧版 Studio 的 ModelGo 和 x6.ai 清单入口与内置端点一致，其余增量 id 独立', () => {
   const builtin = new Set([...API_PROVIDERS, ...ANTHROPIC_PROVIDERS].map((p) => p.id));
+  for (const id of ['modelgo', 'x6ai']) {
+    const remote = m.providers?.find((p) => p.id === id);
+    const spec = API_PROVIDERS.find((p) => p.id === id);
+    assert(!!spec && !!remote && remote.baseUrl === spec.defaultBaseUrl, `${id} 的旧版清单与新版内置端点必须一致`);
+    builtin.delete(id); // 新版服务端始终忽略同名清单项，旧版从清单读取。
+  }
   for (const p of m.providers ?? []) {
     assert(!builtin.has(p.id), `${p.id} 与内置 provider 重名，会被服务端丢弃`);
   }
@@ -324,9 +330,9 @@ test('在架供应商不受影响', () => {
       `赞助商组内顺序被打乱了：声明 ${declared.join(',')} → 渲染 ${rendered.join(',')}`);
   });
 
-  test('Studio 按官网顺序展示六家赞助商', () => {
+  test('Studio 按官网顺序展示赞助商', () => {
     const promoted = FE_PROVIDERS.filter((x) => x.flagship || x.sponsor).map((x) => x.id);
-    assert(promoted.join(',') === 'apinebula,cubence,shengsuanyun,astraflow,apixo,beichenapi',
+    assert(promoted.join(',') === 'apinebula,modelgo,cubence,shengsuanyun,astraflow,apixo,beichenapi,x6ai',
       `当前赞助供应商及其顺序有误，实际：${promoted.join(',')}`);
   });
 }

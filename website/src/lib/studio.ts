@@ -831,6 +831,8 @@ const PROVIDER_LOGO_SVG_IDS = new Set(["aicodemirror"]);
 export function providerLogo(id: string): string | undefined {
   // 同一家的多个条目共用 logo（方舟套餐 = 火山引擎）
   const base = id === "volcengine-plan" ? "volcengine" : id;
+  if (base === "modelgo") return "/sponsors/logo-modelgo.svg";
+  if (base === "x6ai") return "/sponsors/logo-x6ai.jpg";
   if (base === "beichenapi") return "/sponsors/logo-beichenapi.jpg";
   if (base === "apixo-media") return "/sponsors/apixo-ai-en.jpg";
   if (base === "apixo") return "/sponsors/apixo-ai-en.jpg";
@@ -1174,6 +1176,7 @@ export const COMMON_RELAY_MODELS = [
 export const API_PROVIDERS: ApiProviderMeta[] = [
   // 旗舰赞助商 APINEBULA —— 金色高亮（大屏特有）
   { id: "apinebula", name: "APINEBULA", hint: "apinebula.ai", defaultBaseUrl: "https://apinebula.ai/v1", signupUrl: "https://apinebula.ai/V6ekjG", flagship: true, modelSuggestions: ["gpt-5.5", "claude-opus-4-8", "claude-sonnet-5", "gemini-3.5-flash", "deepseek-chat"] },
+  { id: "modelgo", name: "ModelGo", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.modelgo.ai/v1", signupUrl: "https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=app&campaign_id=agency-agents-zh&ad_group_id=app", sponsor: true },
   // 赞助商 Cubence —— API 中转：一个 key 通用多家模型（此为直连 API 用法；
   // 给本地 CLI 配中转的另一用法见 CLI_RELAY_PRESETS，两者共用同一账号）
   { id: "cubence", name: "Cubence", hint: "api.cubence.com", defaultBaseUrl: "https://api.cubence.com/v1", signupUrl: "https://cubence.com/signup?code=SCW29JP9&source=agency", sponsor: true, modelSuggestions: COMMON_RELAY_MODELS },
@@ -1233,6 +1236,7 @@ export const API_PROVIDERS: ApiProviderMeta[] = [
   { id: "apixo", name: "APIXO AI", hint: "Claude 聊天 API · 图片/视频使用独立异步接口", defaultBaseUrl: "https://llm.apixo.ai", signupUrl: "https://apixo.ai/docs", sponsor: true, modelSuggestions: ["claude-opus-4-8"] },
   { id: "apixo-media", name: "APIXO AI · 图片 / 视频", hint: "Seedream 5.5 图片 · Grok 视频 · 异步生成", defaultBaseUrl: "https://api.apixo.ai/api/v1", signupUrl: "https://apixo.ai/docs", videoOnly: true, modelSuggestions: ["grok-imagine-video"], imageModels: ["seedream-5-5"] },
   { id: "beichenapi", name: "北辰 API", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.beichenapi.com/v1", signupUrl: "https://beichenapi.com/register?aff=RM34GKKSY7EC", sponsor: true, modelSuggestions: ["gpt-6.1-sol"] },
+  { id: "x6ai", name: "x6.ai", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.x6.ai/v1", signupUrl: "https://console.x6.ai/register?code=LYdU2794", sponsor: true },
   { id: "deepseek", name: "DeepSeek", hint: "platform.deepseek.com", defaultBaseUrl: "https://api.deepseek.com/v1", vendor: true, modelSuggestions: ["deepseek-chat", "deepseek-reasoner"] },
   // 默认端点**不带 /v1**：Anthropic 客户端（SDK / claude CLI）自己会接 /v1/messages，
   // base 里再写一遍就成了 /v1/v1/messages。这里是用户配中转时照抄的形状样板，写错等于

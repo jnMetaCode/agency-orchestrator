@@ -52,7 +52,22 @@
   },
   "version": 2,
   "updatedAt": "2026-12-01",
-  "providers": [],
+  "providers": [
+    {
+      "id": "modelgo",
+      "name": "ModelGo",
+      "baseUrl": "https://api.modelgo.ai/v1",
+      "signupUrl": "https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=app&campaign_id=agency-agents-zh&ad_group_id=app",
+      "sponsor": true
+    },
+    {
+      "id": "x6ai",
+      "name": "x6.ai",
+      "baseUrl": "https://api.x6.ai/v1",
+      "signupUrl": "https://console.x6.ai/register?code=LYdU2794",
+      "sponsor": true
+    }
+  ],
   "relayPresets": [
     {
       "name": "LanoX AI",
