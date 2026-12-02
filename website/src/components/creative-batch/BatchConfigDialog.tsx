@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, Download, ExternalLink, Loader2, RefreshCw, Sparkles, X } from "lucide-react";
+import { AlertCircle, Download, Loader2, RefreshCw, Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { useDialog } from "@/components/ui/use-dialog";
 import {
@@ -155,10 +155,6 @@ export function BatchConfigDialog({ items, initialRunId, onClose, onSubmitted }:
         <header className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold">{en ? "Batch image generation" : "批量出图"}</h2>
-            <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <img src="/sponsors/logo-shengsuanyun-icon.png" alt="" className="size-4 rounded" />
-              {en ? "Powered by ShengSuanYun LoomLoom" : "由胜算云 LoomLoom 提供批量能力"}
-            </div>
           </div>
           <button onClick={onClose} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-5" /></button>
         </header>
@@ -274,7 +270,6 @@ export function BatchConfigDialog({ items, initialRunId, onClose, onSubmitted }:
                 {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}{busy ? (en ? "Submitting…" : "正在提交…") : `${en ? "Confirm and submit" : "确认并提交"}${quote.estimatedCost != null ? ` · ${money(quote.estimatedCost)}` : ""}`}
               </button>
             )}
-            <a href={capability.provider?.learnMoreUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-1 text-xs text-muted-foreground hover:text-primary">{en ? "Learn about ShengSuanYun" : "了解胜算云"}<ExternalLink className="size-3" /></a>
           </div>
         )}
       </section>

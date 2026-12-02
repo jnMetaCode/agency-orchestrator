@@ -771,14 +771,6 @@ export default function CreativeLibrary() {
                 {batchMode ? <X className="size-3.5" /> : <CheckSquare className="size-3.5" />}
                 {batchMode ? (lang === "en" ? "Exit batch mode" : "退出批量") : (lang === "en" ? "Batch generate" : "批量出图")}
               </button>
-              {!batchMode && (
-                <>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                    <img src="/sponsors/logo-shengsuanyun-icon.png" alt="" className="size-3.5 rounded" />
-                    {lang === "en" ? "Powered by ShengSuanYun" : "由胜算云提供批量能力"}
-                  </span>
-                </>
-              )}
               <button onClick={() => setBatchHistoryOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary">
                 <History className="size-3.5" />
                 {lang === "en" ? "Generation history" : "生成记录"}

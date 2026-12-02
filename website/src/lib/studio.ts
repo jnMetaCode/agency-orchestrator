@@ -1196,12 +1196,12 @@ export const API_PROVIDERS: ApiProviderMeta[] = [
   // modelSuggestions 里 gpt-5.6-sol 取自它官方文档的示例模型编码；其余是跨家中转通用兜底。
   // 官方明确「模型可用性以 GET /v1/models 的实时结果为准」——配了 key 点「获取模型列表」即拉真实全量。
   { id: "lanox", name: "LanoX AI", hint: "api.lanox.ai", defaultBaseUrl: "https://api.lanox.ai/v1", modelSuggestions: ["gpt-5.6-sol", ...COMMON_RELAY_MODELS] },
-  // 赞助商 胜算云（2026-08 新增，按约定排赞助商组最后一位）—— 面向 AI 原生团队的模型 API
+  // 胜算云—— 面向 AI 原生团队的模型 API
   // 聚合，合规直供、企业级网关（成本/权限、智能路由、BYOK 托管、开票）。
   // 直连走 OpenAI 兼容 router.shengsuanyun.com/api/v1（**不是 api.shengsuanyun.com**，那个域名整站 404）。
   // modelSuggestions 全部取自它公开的 GET /api/v1/models 实拉结果（无需 key），不是猜的；
   // 模型名带厂商前缀（anthropic/…、openai/…），少写前缀会 404。
-  { id: "shengsuanyun", name: "胜算云", shortName: "胜算云", hint: "router.shengsuanyun.com · 注册送 5 元 Token", defaultBaseUrl: "https://router.shengsuanyun.com/api/v1", signupUrl: "https://www.shengsuanyun.com/?from=CH_QKH696UI", sponsor: true, modelSuggestions: ["anthropic/claude-sonnet-5", "anthropic/claude-opus-5", "openai/gpt-5.2", "google/gemini-3-flash", "deepseek/deepseek-v4-pro"] },
+  { id: "shengsuanyun", name: "胜算云", shortName: "胜算云", hint: "router.shengsuanyun.com", defaultBaseUrl: "https://router.shengsuanyun.com/api/v1", modelSuggestions: ["anthropic/claude-sonnet-5", "anthropic/claude-opus-5", "openai/gpt-5.2", "google/gemini-3-flash", "deepseek/deepseek-v4-pro"] },
   // APIMart—— OpenAI 兼容网关，
   // 主打图片/视频生成的低价供给；接它的理由是 /v1/images/generations 能直接供
   // `type: image` 步骤与创意库「一键出图」用（同一个 key 也通聊天模型）。
@@ -1371,7 +1371,7 @@ export const CLI_RELAY_PRESETS: CliRelayPreset[] = [
       "codex-cli": "https://api.lanox.ai/v1",
     },
   },
-  // 胜算云（赞助商）—— 三个 CLI 都能配，且这次不是靠猜：它公开的 GET /api/v1/models
+  // 胜算云—— 三个 CLI 都能配，且这次不是靠猜：它公开的 GET /api/v1/models
   // 每个模型自带 support_apis 字段，实拉可见 /v1/chat/completions、/v1/messages、
   // /v1/responses、/v1beta/models/*，即 Anthropic / OpenAI / Google 三种协议都在同一网关上。
   // 端点前缀是 **router.shengsuanyun.com/api**（主域 api.shengsuanyun.com 整站 404）：
@@ -1382,8 +1382,6 @@ export const CLI_RELAY_PRESETS: CliRelayPreset[] = [
   // 不是 LanoX 那种"哪儿都回 200"的假阳性。
   {
     name: "胜算云",
-    sponsor: true,
-    signupUrl: "https://www.shengsuanyun.com/?from=CH_QKH696UI",
     anthropicApiBaseUrl: "https://router.shengsuanyun.com/api",
     baseUrls: {
       "claude-code": "https://router.shengsuanyun.com/api",

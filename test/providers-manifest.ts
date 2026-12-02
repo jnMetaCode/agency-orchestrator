@@ -332,7 +332,7 @@ test('在架供应商不受影响', () => {
 
   test('Studio 按官网顺序展示赞助商', () => {
     const promoted = FE_PROVIDERS.filter((x) => x.flagship || x.sponsor).map((x) => x.id);
-    assert(promoted.join(',') === 'apinebula,modelgo,cubence,shengsuanyun,astraflow,apixo,beichenapi,x6ai',
+    assert(promoted.join(',') === 'apinebula,modelgo,cubence,astraflow,apixo,beichenapi,x6ai',
       `当前赞助供应商及其顺序有误，实际：${promoted.join(',')}`);
   });
 }

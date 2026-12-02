@@ -293,7 +293,7 @@ export function createShengsuanyunBatchService(options) {
       available: true,
       adapterVersion: ADAPTER_VERSION,
       demo: config.demo,
-      provider: { id: 'shengsuanyun', name: '胜算云', logo: '/sponsors/logo-shengsuanyun-icon.png', learnMoreUrl: 'https://www.shengsuanyun.com/?from=CH_QKH696UI' },
+      provider: { id: 'shengsuanyun', name: '胜算云', logo: '/sponsors/logo-shengsuanyun-icon.png', learnMoreUrl: 'https://www.shengsuanyun.com/' },
       template: {
         id: config.templateId,
         name: String(schemaValue?.name || schemaValue?.data?.name || '').trim() || undefined,

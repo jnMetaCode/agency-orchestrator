@@ -160,7 +160,7 @@ test('AICodeMirror 下架：CLI 中转预设与返利链接一并摘除', () => 
 
 test('官网赞助商页：旗舰打头；已下架的不再出现', () => {
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids.join(',') === 'apinebula,modelgo,cubence,shengsuanyun,astraflow,apixo,beichenapi,x6ai', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
+  assert(ids.join(',') === 'apinebula,modelgo,cubence,astraflow,apixo,beichenapi,x6ai', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
   // 下架就要摘干净：赞助商页是"谁在付钱"的名单，留着等于替已经结束的合作继续曝光
   for (const gone of DELISTED) {
     assert(!ids.includes(gone), `${gone} 赞助已下架，不该还在官网赞助商页：${ids.join(' → ')}`);
