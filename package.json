@@ -1,6 +1,6 @@
 {
   "name": "agency-orchestrator",
-  "version": "0.21.1",
+  "version": "0.22.0",
   "description": "Multi-agent YAML workflow engine — 276 CN + 191 EN + 5 more language libraries of AI roles, auto DAG parallelism, zero code. One sentence → multiple AI roles collaborate → complete plan in minutes. 20+ API providers, plus 10 key-free options (coding-CLI subscriptions / local Ollama).",
   "keywords": [
     "multi-agent",
