@@ -89,8 +89,8 @@ export const sponsors: Sponsor[] = [
       en: "ModelGo gives teams access to Claude, GPT, Gemini and DeepSeek with one API key. It supports the OpenAI and Anthropic API protocols. Teams can review individual charges, monitor usage in a dashboard, and set budgets and spending caps.",
     },
     perk: {
-      zh: "注册即享 6 折 DeepSeek V4.1 Flash，首次充值可享 25 美元奖励。",
-      en: "Register for 40% off DeepSeek V4.1 Flash and receive a $25 bonus on your first top-up.",
+      zh: "注册即享 DeepSeek V4.1 Flash（1214 最新版）5 折优惠，首次充值可享 25 美元奖励。",
+      en: "Sign up for 50% off the latest release of DeepSeek V4.1 Flash (1214). Your first top-up is eligible for a US$25 bonus.",
     },
   },
   {

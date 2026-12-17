@@ -34,7 +34,7 @@
 
 Thank you to [ModelGo](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) for sponsoring this project as a flagship partner! ModelGo gives teams access to Claude, GPT, Gemini and DeepSeek through one API key. It supports the OpenAI and Anthropic protocols and provides itemized charges, a usage dashboard, budgets and spending limits.
 
-🎁 **[Sign up through our link](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) for 40% off DeepSeek V4.1 Flash. Your first top-up is eligible for a US$25 bonus.**
+🎁 **[Sign up through our link](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) for 50% off the latest release of DeepSeek V4.1 Flash (1214). Your first top-up is eligible for a US$25 bonus.**
 
 ---
 
