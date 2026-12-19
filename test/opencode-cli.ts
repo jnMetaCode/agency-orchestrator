@@ -32,5 +32,15 @@ test('工厂 + 探测表', () => {
   assert(CLI_PROVIDER_BINS['opencode-cli'] === 'opencode', `二进制名实际 ${CLI_PROVIDER_BINS['opencode-cli']}`);
 });
 
+test('临时目录走子进程 cwd，不传 --dir（有的 opencode 版本 run 不认这个参数，#204）', () => {
+  const cfg = (new OpenCodeCLIConnector() as any).cfg;
+  const config = { provider: 'opencode-cli', model: 'agnes/agnes-2.0-flash', __opencode_dir: '/tmp/ao-opencode-x' } as any;
+  for (const args of [cfg.buildArgs('hi', config), cfg.buildStdinArgs(config)]) {
+    assert(!args.includes('--dir'), `参数里不该有 --dir：${JSON.stringify(args)}`);
+    assert(args.includes('-m') && args.includes('agnes/agnes-2.0-flash'), `-m 应保留：${JSON.stringify(args)}`);
+  }
+  assert(cfg.spawnCwd?.(config) === '/tmp/ao-opencode-x', `cwd 应是临时目录，实际 ${cfg.spawnCwd?.(config)}`);
+});
+
 console.log(`\n  结果: ${passed} 通过, ${failed} 失败\n`);
 if (failed > 0) process.exit(1);
