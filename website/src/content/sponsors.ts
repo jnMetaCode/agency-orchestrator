@@ -94,6 +94,23 @@ export const sponsors: Sponsor[] = [
     },
   },
   {
+    id: "thordata",
+    name: "Thordata",
+    badge: "TD",
+    logo: "/sponsors/logo-thordata.svg",
+    url: "https://www.thordata.com/products/serp-api/mcp-server?op=flora&from=agency-orchestrator",
+    tier: "standard",
+    since: "2026-12",
+    tagline: {
+      zh: "为多智能体编排接入实时 Web 数据",
+      en: "Real-time web data for multi-agent orchestration",
+    },
+    description: {
+      zh: "感谢 Thordata 赞助本项目！Thordata 通过 MCP Server、SERP API 和 Web Scraper API，为多智能体工作流提供可调用的实时搜索结果和结构化网页数据。",
+      en: "Thanks to Thordata for sponsoring this project! Through MCP Server, SERP API and Web Scraper API, Thordata gives multi-agent workflows callable real-time search results and structured web data.",
+    },
+  },
+  {
     id: "cubence",
     name: "Cubence",
     badge: "CB",
