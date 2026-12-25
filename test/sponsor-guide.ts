@@ -65,7 +65,7 @@ test('轮换池里没有重名', () => {
 });
 
 test('已下架的赞助商不得出现在曝光位', () => {
-  const delisted = [/rootflow/i, /ccsub/i, /compshare|优云/i, /volcengine|火山/i, /metaso|秘塔/i, /apimart|lanox|packy/i, /shengsuanyun|胜算云/i, /thordata/i, /apixo/i, /beichen|北辰/i, /apinebula/i, /modelgo/i, /cubence/i, /x6\.?ai/i];
+  const delisted = [/rootflow/i, /ccsub/i, /compshare|优云/i, /volcengine|火山/i, /metaso|秘塔/i, /apimart|lanox|packy/i, /shengsuanyun|胜算云/i, /thordata/i, /apixo/i, /beichen|北辰/i];
   for (const s of exposed()) {
     for (const re of delisted) {
       assert(!re.test(s.name) && !re.test(s.url), `${s.name} 已下架赞助，不该还在曝光位`);
@@ -75,7 +75,7 @@ test('已下架的赞助商不得出现在曝光位', () => {
 
 test('下架赞助 ≠ 下架供应商：它们仍是可用 provider（不搞坏已配 key 的用户）', () => {
   const ids = new Set([...API_PROVIDERS, ...ANTHROPIC_PROVIDERS].map((p) => p.id));
-  for (const id of ['rootflowai', 'ccsub', 'compshare', 'volcengine', 'volcengine-plan', 'apimart', 'lanox', 'packycode', 'shengsuanyun', 'apixo', 'beichenapi', 'apinebula', 'modelgo', 'cubence', 'x6ai']) {
+  for (const id of ['rootflowai', 'ccsub', 'compshare', 'volcengine', 'volcengine-plan', 'apimart', 'lanox', 'packycode', 'shengsuanyun', 'apixo', 'beichenapi']) {
     assert(ids.has(id), `${id} 应保留为可用供应商，只摘赞助曝光`);
   }
 });
@@ -159,7 +159,6 @@ test('同一天永远返回同一批（确定性，不随调用时刻抖动）',
 });
 
 test('相邻两天会换人（不会连着几天只推同一家）', () => {
-  if (SPONSOR_ROTATION.length < 2) return;  // 只剩一家在架赞助商时无从轮换
   const t = Date.UTC(2026, 7, 11);
   const a = rotatingSponsors(2, t)[0].name;
   const b = rotatingSponsors(2, t + DAY)[0].name;
@@ -177,8 +176,7 @@ test('一个完整周期内每家的曝光天数完全相等（份额可向赞�
   assert(count.size === n, `一个周期内应覆盖全部 ${n} 家，实际 ${count.size} 家`);
   const days = [...count.values()];
   assert(new Set(days).size === 1, `曝光天数不均：${[...count.entries()].map(([k, v]) => `${k}:${v}`).join(' ')}`);
-  const expectedDays = Math.min(2, n);
-  assert(days[0] === expectedDays, `每家应为 ${expectedDays} 天，实际 ${days[0]}`);
+  assert(days[0] === 2, `每家应为 2 天，实际 ${days[0]}`);
 });
 
 test('要几家给几家，且不越界', () => {

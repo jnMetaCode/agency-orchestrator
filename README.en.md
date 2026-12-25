@@ -27,9 +27,18 @@
 ---
 
 ## ❤️ Sponsors &nbsp;<sub>🙏 Want your logo here? Sponsor us at **jnMetaCode@qq.com**</sub>
+
+<a href="https://modelgo.ai/?utm_source=agency-orchestrator&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=agency-orchestrator&amp;ad_group_id=readme">
+  <img src="https://github.com/user-attachments/assets/aaab84f7-aac8-46f0-ab22-d00ccd42e601" alt="ModelGo enterprise AI model API platform" width="100%">
+</a>
+
+Thank you to [ModelGo](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) for sponsoring this project as a flagship partner! ModelGo gives teams access to Claude, GPT, Gemini and DeepSeek through one API key. It supports the OpenAI and Anthropic protocols and provides itemized charges, a usage dashboard, budgets and spending limits.
+
+🎁 **[Sign up through our link](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) for 50% off the latest release of DeepSeek V4.1 Flash (1214). Your first top-up is eligible for a US$25 bonus.**
+
 ---
 
-[AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)
+[APINEBULA](https://apinebula.ai/V6ekjG) · [Cubence](https://cubence.com/signup?code=SCW29JP9&source=agency) · [AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)
 
 ---
 

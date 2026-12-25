@@ -272,7 +272,7 @@ test('已下架但用户配过 key → 仍然显示（配置还在、还能跑�
 
 test('在架供应商不受影响', () => {
   const removed = m.removedProviders ?? [];
-  for (const id of ['astraflow', 'deepseek', 'claude']) {
+  for (const id of ['apinebula', 'cubence', 'deepseek', 'claude']) {
     assert(visibleInList({ id }, removed, false), `${id} 不该被误隐藏`);
   }
 });
@@ -303,7 +303,7 @@ test('在架供应商不受影响', () => {
   const feBlock = feSrc.slice(feStart, feSrc.indexOf('\n];', feStart));
   const FE_PROVIDERS = [...feBlock.matchAll(/\{\s*id:\s*"([^"]+)"([^\n]*)/g)].map((m) => ({ id: m[1], flagship: /flagship:\s*true/.test(m[2]), sponsor: /sponsor:\s*true/.test(m[2]) }));
   test('前端供应商表能抠出来（旗舰 / 赞助商标只在这张表上）', () => {
-    assert(FE_PROVIDERS.length >= 10 && FE_PROVIDERS.some((x) => x.sponsor), `抠出 ${FE_PROVIDERS.length} 条，含在架赞助商`);
+    assert(FE_PROVIDERS.length >= 10 && FE_PROVIDERS.some((x) => x.flagship) && FE_PROVIDERS.some((x) => x.sponsor), `抠出 ${FE_PROVIDERS.length} 条，含旗舰与赞助商`);
   });
 
   test('纯数据推演：非赞助条目排序后一定落在所有赞助商之后', () => {
@@ -332,7 +332,7 @@ test('在架供应商不受影响', () => {
 
   test('Studio 按官网顺序展示赞助商', () => {
     const promoted = FE_PROVIDERS.filter((x) => x.flagship || x.sponsor).map((x) => x.id);
-    assert(promoted.join(',') === 'astraflow',
+    assert(promoted.join(',') === 'apinebula,modelgo,cubence,astraflow,apixo,beichenapi,x6ai',
       `当前赞助供应商及其顺序有误，实际：${promoted.join(',')}`);
   });
 }

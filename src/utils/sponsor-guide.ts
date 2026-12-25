@@ -5,7 +5,7 @@
  * - 进阶档的定制权益 = **默认 provider 位**（Studio 下拉默认选中 + 服务端兜底 +
  *   无凭证响应的 provider 字段）——不占引导横幅，避免双份曝光。
  *   **该档位现无人持有**（多元探索 2026-08-17 到期下架），默认 provider 位暂由
- *   在架的星图 AstraFlow 顶上（2026-12-25 其余赞助商下架后）。
+ *   旗舰赞助商 APINEBULA 顶上（旗舰权益的延伸，不是进阶档本身）。
  * - 无凭证引导横幅/CLI ② 路径 = 按自然日轮换，每天显示相邻两家。
  */
 
@@ -33,13 +33,15 @@ export interface SponsorGuideEntry {
  * 为什么是 null 而不是随手填一家：进阶档是独立的付费档位，拿轮换池里的某家来充数
  * 等于白送双份曝光（横幅轮值 + 进阶位），对其余赞助商不公平——有断言钉着"进阶档持有者
  * 不得同时在轮换池里"。默认 provider 位（DEFAULT_PROVIDER / DEFAULT_PROVIDER_ID）
- * 眼下暂交给在架赞助商星图 AstraFlow（2026-12-25 起），与这里的进阶档是两件事。
+ * 眼下暂交给旗舰赞助商 APINEBULA，那是旗舰权益的延伸，与这里的进阶档是两件事。
  * 下一家买进阶档时，把它填回来即可（届时须把它从轮换池移出）。
  */
 export const PREMIUM_SPONSOR: SponsorGuideEntry | null = null;
 
 /** 引导横幅轮换池，按官网赞助商展示顺序排列。 */
 export const SPONSOR_ROTATION: SponsorGuideEntry[] = [
+  { providerId: 'apinebula', name: 'APINEBULA', bonus: '充值码 agent 九折', url: 'https://apinebula.ai/V6ekjG' },
+  { providerId: 'cubence', name: 'Cubence', bonus: '首购 9 折', url: 'https://cubence.com/signup?code=SCW29JP9&source=agency' },
   { providerId: 'astraflow', name: '星图 AstraFlow', bonus: '专属链接注册领 25 元算力金', url: 'https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh' },
 ];
 
