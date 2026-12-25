@@ -37,7 +37,7 @@ for (const [readme, expectedImages] of Object.entries(expected)) {
       .map(([, name, value]) => [name.toLowerCase(), value]));
     assert.ok(attrs.alt?.trim(), `${readme}: image alt text missing`);
     assert.ok(attrs.width, `${readme}: image width missing`);
-    const pinned = attrs.src?.match(/^https:\/\/raw\.githubusercontent\.com\/jnMetaCode\/agency-orchestrator\/([a-f0-9]{7,40})\/(assets\/sponsors\/[^?#]+)$/);
+    const pinned = attrs.src?.match(/^https:\/\/raw\.githubusercontent\.com\/jnMetaCode\/agency-orchestrator\/([a-f0-9]{40})\/(assets\/sponsors\/[^?#]+)(?:\?version=\d+)?$/);
     assert.ok(pinned || attrs.src?.startsWith("./assets/sponsors/"), `${readme}: use repository assets or a pinned repository image`);
     const path = pinned ? pinned[2] : attrs.src.slice(2);
     const absolute = resolve(root, path);

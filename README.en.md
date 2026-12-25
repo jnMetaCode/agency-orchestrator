@@ -29,7 +29,7 @@
 ## ❤️ Sponsors &nbsp;<sub>🙏 Want your logo here? Sponsor us at **jnMetaCode@qq.com**</sub>
 
 <a href="https://modelgo.ai/?utm_source=agency-orchestrator&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=agency-orchestrator&amp;ad_group_id=readme">
-  <img src="https://raw.githubusercontent.com/jnMetaCode/agency-orchestrator/c237bd4/assets/sponsors/modelgo-en.jpg" alt="ModelGo enterprise AI model API platform" width="100%">
+  <img src="https://raw.githubusercontent.com/jnMetaCode/agency-orchestrator/c237bd4bcf165395edeac04deb70c5d631bc80bf/assets/sponsors/modelgo-en.jpg?version=1" alt="ModelGo enterprise AI model API platform" width="100%">
 </a>
 
 Thank you to [ModelGo](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) for sponsoring this project as a flagship partner! ModelGo gives teams access to Claude, GPT, Gemini and DeepSeek through one API key. It supports the OpenAI and Anthropic protocols and provides itemized charges, a usage dashboard, budgets and spending limits.
