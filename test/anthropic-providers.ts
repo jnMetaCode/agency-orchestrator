@@ -129,7 +129,7 @@ function providerOrder(): string[] {
 }
 
 // 已下架的赞助商（按下架先后）：退到 Studio 列表末位组、摘掉官网卡片与推广链接，但保留为可用供应商。
-const DELISTED = ['duoyuanx', 'rootflowai', 'ccsub', 'aicodemirror', 'fluxionai'];
+const DELISTED = ['duoyuanx', 'rootflowai', 'ccsub', 'aicodemirror', 'fluxionai', 'apixo', 'apixo-media', 'beichenapi'];
 
 test('Studio 供应商列表：旗舰 APINEBULA 打头', () => {
   const order = providerOrder();
