@@ -4,7 +4,7 @@ import type { Language } from "@/i18n/translations";
  * 赞助商数据。
  *
  * 均为真实付费赞助，非占位样例。新增赞助商时按 Sponsor 结构追加即可。
- * 已下架：优云智算、火山引擎（2026-10-16）、秘塔科技（2026-10-08）、RootFlowAI、CCSub（2026-08）、多元探索（2026-08-17，赞助到期）、AICodeMirror（2026-09-14）——赞助身份与
+ * 已下架：优云智算、火山引擎（2026-10-16）、秘塔科技（2026-10-08）、RootFlowAI、CCSub（2026-08）、多元探索（2026-08-17，赞助到期）、AICodeMirror（2026-09-14）、Thordata、APIXO AI、北辰 API（2026-12-25）——赞助身份与
  * 曝光位一并摘除，但它们在 Studio 里仍是可用供应商（已配过 key 的用户不该被搞坏）。
  */
 
@@ -94,23 +94,6 @@ export const sponsors: Sponsor[] = [
     },
   },
   {
-    id: "thordata",
-    name: "Thordata",
-    badge: "TD",
-    logo: "/sponsors/logo-thordata.svg",
-    url: "https://www.thordata.com/products/serp-api/mcp-server?op=flora&from=agency-orchestrator",
-    tier: "standard",
-    since: "2026-12",
-    tagline: {
-      zh: "为多智能体编排接入实时 Web 数据",
-      en: "Real-time web data for multi-agent orchestration",
-    },
-    description: {
-      zh: "感谢 Thordata 赞助本项目！Thordata 通过 MCP Server、SERP API 和 Web Scraper API，为多智能体工作流提供可调用的实时搜索结果和结构化网页数据。",
-      en: "Thanks to Thordata for sponsoring this project! Through MCP Server, SERP API and Web Scraper API, Thordata gives multi-agent workflows callable real-time search results and structured web data.",
-    },
-  },
-  {
     id: "cubence",
     name: "Cubence",
     badge: "CB",
@@ -159,52 +142,6 @@ export const sponsors: Sponsor[] = [
     enterpriseAccess: {
       zh: "企业接入｜完成企业认证后，如有前沿模型的接入需求，可联系平台咨询具体事项。",
       en: "Enterprise access · After verifying your company, contact AstraFlow to discuss access to frontier models.",
-    },
-  },
-  {
-    id: "apixo",
-    name: "APIXO AI",
-    badge: "A",
-    logo: { zh: "/sponsors/apixo-ai-zh.jpg", en: "/sponsors/apixo-ai-en.jpg" },
-    logoShape: "wide",
-    url: "https://apixo.ai/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=github_readme&utm_content=jnmetacode_agency-agents-zh",
-    tier: "standard",
-    since: "2026-11",
-    featured: false,
-    tagline: {
-      zh: "AI 图片与视频创作｜黑五特惠",
-      en: "AI Image & Video Creation | Black Friday Deals",
-    },
-    description: {
-      zh: "感谢 APIXO 赞助本项目！无需编程，在 APIXO 网页端即可生成 AI 图片与视频，也可通过 API 接入自己的应用与自动化工作流。黑五期间，seedream5.5仅 $0.014/张，原价 $0.02/张，限时 7 折。指定模型与规格较活动页列示的市场参考价最高省 66%，优惠自动生效，无需优惠码。活动截至北京时间 2026 年 12 月 31 日 23:59。",
-      en: "Thanks to APIXO for sponsoring this project! Create AI images and videos in your browser with no coding required, or use the API to connect your apps and automated workflows. For Black Friday, Seedream 5.5 is just $0.014/image, down from $0.02—30% off. Selected models and specifications are up to 66% below the market reference prices listed on the campaign page. Discounts apply automatically; no promo code needed. Ends December 31, 2026 at 23:59 Beijing time (UTC+8).",
-    },
-    perk: {
-      zh: "查看 APIXO 黑五优惠 →",
-      en: "Explore APIXO Black Friday Deals →",
-    },
-  },
-
-  {
-    id: "beichenapi",
-    name: "北辰 API",
-    badge: "北",
-    logo: "/sponsors/logo-beichenapi.jpg",
-    url: "https://beichenapi.com/register?aff=RM34GKKSY7EC",
-    tier: "standard",
-    since: "2026-11",
-    featured: false,
-    tagline: {
-      zh: "稳定、高效的多模型 API 聚合服务",
-      en: "Stable, efficient multi-model API aggregation",
-    },
-    description: {
-      zh: "感谢北辰 API 赞助本项目！北辰 API 提供稳定、高效的多模型 API 聚合服务，支持 DeepSeek、GPT-6.1、Gemini 4A / 4C、Kimi K3.1 Pro 等主流模型，适用于 AI 编程、Agent 开发及多模型调用场景。平台目前已上线 Kimi K3.1 Pro、GPT-6.1 Terra、Gemini 4A / 4C，并提供自建 Gemini / GPT / DS 号池，接入便捷，适合开发者与团队使用。通过此链接注册即可了解更多服务信息。",
-      en: "Thanks to Beichen API for sponsoring this project! Beichen API provides stable, efficient multi-model API aggregation, supporting DeepSeek, GPT-6.1, Gemini 4A / 4C and Kimi K3.1 Pro for AI coding, agent development and multi-model applications. The platform offers Kimi K3.1 Pro, GPT-6.1 Terra and Gemini 4A / 4C, with self-managed Gemini / GPT / DS account pools and easy integration for developers and teams. Register through our link to learn more.",
-    },
-    perk: {
-      zh: "通过专属链接注册，了解更多服务信息",
-      en: "Register via our link to learn more",
     },
   },
 

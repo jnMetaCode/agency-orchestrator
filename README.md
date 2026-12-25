@@ -34,27 +34,9 @@
 
 🎁 **通过[专属链接注册](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme)即享 DeepSeek V4.1 Flash（1214 最新版）5 折优惠，首次充值可享 25 美元奖励。**
 
-<table>
-<tr>
-<td width="25%" align="center" valign="middle">
-  <a href="https://www.thordata.com/products/serp-api/mcp-server?op=flora&amp;from=agency-orchestrator">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/sponsors/thordata-white.svg">
-      <img src="./assets/sponsors/thordata-black.svg" alt="Thordata — 为多智能体编排接入实时 Web 数据" width="110">
-    </picture>
-  </a>
-</td>
-<td width="75%" valign="middle">
-
-感谢 [Thordata](https://www.thordata.com/products/serp-api/mcp-server?op=flora&from=agency-orchestrator) 赞助本项目！**Thordata：为多智能体编排接入实时 Web 数据**。通过 MCP Server、SERP API 和 Web Scraper API，为多智能体工作流提供可调用的实时搜索结果和结构化网页数据。
-
-</td>
-</tr>
-</table>
-
 ---
 
-[APINEBULA](https://apinebula.ai/V6ekjG) · [Cubence](https://cubence.com/signup?code=SCW29JP9&source=agency) · [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh) · [APIXO AI](https://apixo.ai/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=github_readme&utm_content=jnmetacode_agency-agents-zh) · [北辰 API](https://beichenapi.com/register?aff=RM34GKKSY7EC)
+[APINEBULA](https://apinebula.ai/V6ekjG) · [Cubence](https://cubence.com/signup?code=SCW29JP9&source=agency) · [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)
 
 ---
 

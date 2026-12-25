@@ -51,7 +51,7 @@
     ]
   },
   "version": 2,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-25",
   "providers": [
     {
       "id": "modelgo",
@@ -121,16 +121,6 @@
       "name": "星图 AstraFlow",
       "bonus": "专属链接注册领 25 元算力金",
       "url": "https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh"
-    },
-    {
-      "providerId": "apixo",
-      "name": "APIXO AI",
-      "url": "https://apixo.ai/docs"
-    },
-    {
-      "providerId": "beichenapi",
-      "name": "北辰 API",
-      "url": "https://beichenapi.com/register?aff=RM34GKKSY7EC"
     }
   ],
   "removedProviders": [
