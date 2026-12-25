@@ -4,7 +4,7 @@ import type { Language } from "@/i18n/translations";
  * 赞助商数据。
  *
  * 均为真实付费赞助，非占位样例。新增赞助商时按 Sponsor 结构追加即可。
- * 已下架：优云智算、火山引擎（2026-10-16）、秘塔科技（2026-10-08）、RootFlowAI、CCSub（2026-08）、多元探索（2026-08-17，赞助到期）、AICodeMirror（2026-09-14）、Thordata、APIXO AI、北辰 API（2026-12-25）——赞助身份与
+ * 已下架：优云智算、火山引擎（2026-10-16）、秘塔科技（2026-10-08）、RootFlowAI、CCSub（2026-08）、多元探索（2026-08-17，赞助到期）、AICodeMirror（2026-09-14）、Thordata、APIXO AI、北辰 API、APINEBULA、ModelGo、Cubence、x6.ai（2026-12-25）——赞助身份与
  * 曝光位一并摘除，但它们在 Studio 里仍是可用供应商（已配过 key 的用户不该被搞坏）。
  */
 
@@ -44,80 +44,6 @@ export interface Sponsor {
 export const sponsors: Sponsor[] = [
 
   {
-    id: "apinebula",
-    name: "APINEBULA",
-    badge: "🌌",
-    accent: "from-violet-600 to-indigo-500",
-    logo: "/sponsors/logo-apinebula-icon.png",
-    banner: "/sponsors/banner-apinebula.jpeg",
-    url: "https://apinebula.ai/V6ekjG",
-    tier: "flagship",
-    since: "2026-06",
-    featured: true,
-    tagline: {
-      zh: "银河录像局旗下企业级 AI 聚合平台 · Claude / GPT / Gemini 满血模型低至 1 折",
-      en: "Enterprise AI aggregation platform · Claude / GPT / Gemini at up to 90% off",
-    },
-    description: {
-      zh: "感谢 APINEBULA 大屏赞助本项目！APINEBULA 是银河录像局旗下的企业级 AI 聚合平台，背靠大平台资源，面向开发者、团队与企业用户提供稳定、高性价比的大模型 API 接入服务。平台聚合 Claude、GPT、Gemini 等主流满血模型，一个接口接入全球顶尖 AI 大模型，各大模型价格低至 1 折起，支持企业级高并发、正式合同、对公打款与开票服务，适合 AI 编程、Agent 开发、业务系统集成等多种场景！",
-      en: "Thanks to APINEBULA for sponsoring this project! APINEBULA is an enterprise-grade AI aggregation platform under Galaxy Video Bureau, backed by strong platform resources. It provides developers, teams and enterprises with stable, cost-effective large-model API access. The platform aggregates full-capability mainstream models including Claude, GPT and Gemini — with one unified API, access top global AI models at prices as low as 10% of the official rate. It also supports enterprise-grade high concurrency, formal contracts, corporate payments and invoicing, making it suitable for AI coding, Agent development, business-system integration and more.",
-    },
-    perk: {
-      zh: "注册并在充值时填写优惠码 agent，可享九折优惠",
-      en: "Use coupon code agent at recharge for a 10% discount",
-    },
-    perkCta: {
-      zh: "使用专属优惠访问",
-      en: "Get the exclusive offer",
-    },
-    couponCode: "agent",
-  },
-  {
-    id: "modelgo",
-    name: "ModelGo",
-    badge: "MG",
-    logo: "/sponsors/logo-modelgo.svg",
-    logoShape: "wide",
-    url: "https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=website&campaign_id=agency-agents-zh&ad_group_id=website",
-    tier: "standard",
-    tagline: {
-      zh: "企业级大模型 API 平台，兼容 OpenAI 与 Anthropic 协议",
-      en: "Enterprise AI model API compatible with OpenAI and Anthropic protocols",
-    },
-    description: {
-      zh: "ModelGo 是稳定的企业级 AI 大模型 API 平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等最新主流模型，兼容 OpenAI 与 Anthropic 协议。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。",
-      en: "ModelGo gives teams access to Claude, GPT, Gemini and DeepSeek with one API key. It supports the OpenAI and Anthropic API protocols. Teams can review individual charges, monitor usage in a dashboard, and set budgets and spending caps.",
-    },
-    perk: {
-      zh: "注册即享 DeepSeek V4.1 Flash（1214 最新版）5 折优惠，首次充值可享 25 美元奖励。",
-      en: "Sign up for 50% off the latest release of DeepSeek V4.1 Flash (1214). Your first top-up is eligible for a US$25 bonus.",
-    },
-  },
-  {
-    id: "cubence",
-    name: "Cubence",
-    badge: "CB",
-    accent: "from-slate-700 to-slate-500",
-    logo: "/sponsors/logo-cubence-icon.png",
-    url: "https://cubence.com/signup?code=SCW29JP9&source=agency",
-    tier: "standard",
-    since: "2026-07",
-    featured: false,
-    tagline: {
-      zh: "专业 API 中转服务商 · 稳定高效接入 Claude Code / Codex / Gemini",
-      en: "Professional API relay service · stable access to Claude Code / Codex / Gemini",
-    },
-    description: {
-      zh: "感谢 Cubence 对本项目的支持。Cubence 是一家致力为客户提供稳定、高效的 API 中转服务商。从 25 年 9 月运营至今，提供了 Claude Code、Codex、Gemini 等多种模型支持。",
-      en: "Thanks to Cubence for supporting this project! Cubence is dedicated to providing customers with stable, efficient API relay services. Operating since September 2025, it supports Claude Code, Codex, Gemini and more.",
-    },
-    perk: {
-      zh: "首次购买享 9 折优惠",
-      en: "10% off your first purchase",
-    },
-    couponCode: "AGENCY",
-  },
-  {
     id: "astraflow",
     name: "星图 AstraFlow",
     badge: "✦",
@@ -145,27 +71,6 @@ export const sponsors: Sponsor[] = [
     },
   },
 
-  {
-    id: "x6ai",
-    name: "x6.ai",
-    badge: "X6",
-    logo: "/sponsors/logo-x6ai.jpg",
-    url: "https://console.x6.ai/register?code=LYdU2794",
-    tier: "standard",
-    since: "2026-11",
-    tagline: {
-      zh: "一个 Key 直连 100+ 模型",
-      en: "One API key for 100+ models",
-    },
-    description: {
-      zh: "x6.ai 一个 Key 直连 Claude、GPT、Gemini、Grok 及国产主流模型等 100+ 模型，缓存命中保底 91%。客户端一键下载登录、免配置，会员 $5/月起，支持支付宝、Visa、万事达。通过专属链接注册，送 8 折、9 折优惠券。",
-      en: "One x6.ai key gives you access to over 100 models, including Claude, GPT, Gemini, Grok and leading Chinese models. x6.ai guarantees a cache hit rate of at least 91%. Download the client and sign in to get started. Membership starts at $5 per month, payable by Alipay, Visa or Mastercard. Sign up through our link to receive 20% and 10% discount coupons.",
-    },
-    perk: {
-      zh: "通过专属链接注册，送 8 折、9 折优惠券",
-      en: "Sign up through our link for 20% and 10% discount coupons",
-    },
-  },
 ];
 
 export function sponsorsByTier(tier: SponsorTier) {

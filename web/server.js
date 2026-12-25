@@ -146,9 +146,9 @@ const ALLOWED_WORKFLOW_DIRS = [WORKFLOWS_DIR, WORKFLOWS_DIR_EN, USER_WORKFLOWS_D
 // 默认 provider 位 = 一项赞助权益（前端同一口径在 website/src/lib/studio.ts 的
 // DEFAULT_PROVIDER）。此前这个 id 在本文件里写死了 5 处，改一处漏四处就会出现
 // "界面默认选 A、后端兜底跑 B"这种最难自证的错位 —— 收成一个常量。
-// 沿革：deepseek → apinebula → duoyuanx（2026-07-17）→ apinebula（2026-08-17，
-// 多元探索赞助到期下架）。AO_PROVIDER 环境变量永远优先于它。
-const DEFAULT_PROVIDER_ID = 'apinebula';
+// 沿革：deepseek → apinebula → duoyuanx（2026-07-17）→ apinebula（2026-08-17）→
+// astraflow（2026-12-25，其余赞助商下架后由在架赞助商接位）。AO_PROVIDER 环境变量永远优先于它。
+const DEFAULT_PROVIDER_ID = 'astraflow';
 const CLI_PROVIDERS = CLI_PROVIDER_IDS; // 唯一来源：src/providers/detect.ts
 const SHENGSUANYUN_TEXT_FALLBACK_MODEL = 'deepseek/deepseek-v4-flash';
 

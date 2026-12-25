@@ -833,9 +833,6 @@ export function providerLogo(id: string): string | undefined {
   const base = id === "volcengine-plan" ? "volcengine" : id;
   if (base === "modelgo") return "/sponsors/logo-modelgo.svg";
   if (base === "x6ai") return "/sponsors/logo-x6ai.jpg";
-  if (base === "beichenapi") return "/sponsors/logo-beichenapi.jpg";
-  if (base === "apixo-media") return "/sponsors/apixo-ai-en.jpg";
-  if (base === "apixo") return "/sponsors/apixo-ai-en.jpg";
   if (base === "fluxionai") return "/sponsors/logo-sidruneai-icon.png";
   if (!PROVIDER_LOGO_IDS.has(base)) return undefined;
   return `/sponsors/logo-${base}-icon.${PROVIDER_LOGO_SVG_IDS.has(base) ? "svg" : "png"}`;
@@ -1104,10 +1101,10 @@ export function runRole(
 
 // 默认 provider 位（= 一项赞助权益，与服务端 web/server.js 的 DEFAULT_PROVIDER_ID
 // 兜底必须一致）。沿革：deepseek → apinebula → duoyuanx（2026-07-17）→ apinebula
-// （2026-08-17，多元探索赞助到期下架，位子暂由旗舰赞助商 APINEBULA 顶上）。
+// （2026-08-17）→ astraflow（2026-12-25，其余赞助商下架后由在架的 AstraFlow 接位）。
 // 换人时记得三处一起改：这里、web/server.js 的 DEFAULT_PROVIDER_ID、以及
 // sponsor-guide.ts 的进阶档说明（有断言钉住"默认位必须是在架赞助商"）。
-export const DEFAULT_PROVIDER = "apinebula";
+export const DEFAULT_PROVIDER = "astraflow";
 
 /**
  * 需要 API key 的云端聚合 provider 的统一注册表（Studio 前端专用）。
@@ -1174,12 +1171,6 @@ export const COMMON_RELAY_MODELS = [
 // 供应商的 GET /models（配了 key 即生效）；模型换代时优先改官网远程清单的
 // providerOverrides（push 即生效，不用发版），这里的静态基线随版本更新兜底。
 export const API_PROVIDERS: ApiProviderMeta[] = [
-  // 旗舰赞助商 APINEBULA —— 金色高亮（大屏特有）
-  { id: "apinebula", name: "APINEBULA", hint: "apinebula.ai", defaultBaseUrl: "https://apinebula.ai/v1", signupUrl: "https://apinebula.ai/V6ekjG", flagship: true, modelSuggestions: ["gpt-5.5", "claude-opus-4-8", "claude-sonnet-5", "gemini-3.5-flash", "deepseek-chat"] },
-  { id: "modelgo", name: "ModelGo", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.modelgo.ai/v1", signupUrl: "https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=app&campaign_id=agency-agents-zh&ad_group_id=app", sponsor: true },
-  // 赞助商 Cubence —— API 中转：一个 key 通用多家模型（此为直连 API 用法；
-  // 给本地 CLI 配中转的另一用法见 CLI_RELAY_PRESETS，两者共用同一账号）
-  { id: "cubence", name: "Cubence", hint: "api.cubence.com", defaultBaseUrl: "https://api.cubence.com/v1", signupUrl: "https://cubence.com/signup?code=SCW29JP9&source=agency", sponsor: true, modelSuggestions: COMMON_RELAY_MODELS },
   // 火山引擎（2026-10-16 下架赞助）—— 字节跳动火山方舟：豆包/Kimi/GLM 等，注册领 2500 万 Tokens；
   // 直连走 OpenAI 兼容 /api/v3（配 key 后可点「获取模型列表」拉全量），Claude Code 中转见 CLI_RELAY_PRESETS
   // Agent Plan 套餐（2026-08-26 真机）：专属 key + 专属 base **/api/plan/v3**（别用 /api/v3，会按量扣费）；Medium 含图片
@@ -1233,10 +1224,6 @@ export const API_PROVIDERS: ApiProviderMeta[] = [
   // Claude/GPT 要带 key 才列，配好后点「获取模型列表」。图片走 OpenAI 兼容 /v1/images/generations（文档：Seedream 同步返回），
   // Seedream 5 要 ≥3.69MP，出图时 size 用 "2K"。
   { id: "astraflow", name: "星图 AstraFlow", hint: "UCloud ModelVerse · 200+ 模型与视频一站式 · 专属链接注册领 25 元算力金", defaultBaseUrl: "https://api.modelverse.cn/v1", signupUrl: "https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh", sponsor: true, modelSuggestions: ["deepseek-v4.1-flash", "kimi-k3", "glm-5.3", "qwen3.8-max", "MiniMax-M3", "doubao-seed-2-1-pro-260628"], imageModels: ["doubao-seedream-5-0-260128", "doubao-seedream-4.5", "doubao-seedream-5-0-pro-260628"] },
-  { id: "apixo", name: "APIXO AI", hint: "Claude 聊天 API · 图片/视频使用独立异步接口", defaultBaseUrl: "https://llm.apixo.ai", signupUrl: "https://apixo.ai/docs", sponsor: true, modelSuggestions: ["claude-opus-4-8"] },
-  { id: "apixo-media", name: "APIXO AI · 图片 / 视频", hint: "Seedream 5.5 图片 · Grok 视频 · 异步生成", defaultBaseUrl: "https://api.apixo.ai/api/v1", signupUrl: "https://apixo.ai/docs", videoOnly: true, modelSuggestions: ["grok-imagine-video"], imageModels: ["seedream-5-5"] },
-  { id: "beichenapi", name: "北辰 API", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.beichenapi.com/v1", signupUrl: "https://beichenapi.com/register?aff=RM34GKKSY7EC", sponsor: true, modelSuggestions: ["gpt-6.1-sol"] },
-  { id: "x6ai", name: "x6.ai", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.x6.ai/v1", signupUrl: "https://console.x6.ai/register?code=LYdU2794", sponsor: true },
   { id: "deepseek", name: "DeepSeek", hint: "platform.deepseek.com", defaultBaseUrl: "https://api.deepseek.com/v1", vendor: true, modelSuggestions: ["deepseek-chat", "deepseek-reasoner"] },
   // 默认端点**不带 /v1**：Anthropic 客户端（SDK / claude CLI）自己会接 /v1/messages，
   // base 里再写一遍就成了 /v1/v1/messages。这里是用户配中转时照抄的形状样板，写错等于
@@ -1273,6 +1260,15 @@ export const API_PROVIDERS: ApiProviderMeta[] = [
   // 它走 **Anthropic 原生协议**（引擎侧在 ANTHROPIC_PROVIDERS 注册）：base 不带 /v1。
   { id: "aicodemirror", name: "AICodeMirror", hint: "api.aicodemirror.com", defaultBaseUrl: "https://api.aicodemirror.com/api/claudecode", delisted: true, modelSuggestions: ["claude-sonnet-5", "claude-opus-4-8", "claude-haiku-4-5-20251001"] },
   { id: "fluxionai", name: "Sidrune AI", hint: "Sidrune AI · 模型随 Key 分组变化，配好后先获取模型列表", defaultBaseUrl: "https://fluxionai.space/v1",  sponsor: false, delisted: true, modelSuggestions: ["claude-sonnet-4-6", "claude-sonnet-5", "claude-opus-4-8", "gpt-5.6-sol", "gpt-6-astra", "grok-4.5"], imageModels: ["gpt-image-2"] },
+  // 2026-12-25 下架赞助：摘掉赞助标识、置顶位与推广链接，保留为可用供应商排在末位。
+   { id: "apinebula", name: "APINEBULA", hint: "apinebula.ai", defaultBaseUrl: "https://apinebula.ai/v1", delisted: true, modelSuggestions: ["gpt-5.5", "claude-opus-4-8", "claude-sonnet-5", "gemini-3.5-flash", "deepseek-chat"] },
+   { id: "modelgo", name: "ModelGo", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.modelgo.ai/v1", delisted: true },
+   { id: "cubence", name: "Cubence", hint: "api.cubence.com", defaultBaseUrl: "https://api.cubence.com/v1", delisted: true, modelSuggestions: COMMON_RELAY_MODELS },
+   { id: "apixo", name: "APIXO AI", hint: "Claude 聊天 API · 图片/视频使用独立异步接口", defaultBaseUrl: "https://llm.apixo.ai", delisted: true, modelSuggestions: ["claude-opus-4-8"] },
+   { id: "apixo-media", name: "APIXO AI · 图片 / 视频", hint: "Seedream 5.5 图片 · Grok 视频 · 异步生成", defaultBaseUrl: "https://api.apixo.ai/api/v1", delisted: true, videoOnly: true, modelSuggestions: ["grok-imagine-video"], imageModels: ["seedream-5-5"] },
+   { id: "beichenapi", name: "北辰 API", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.beichenapi.com/v1", delisted: true, modelSuggestions: ["gpt-6.1-sol"] },
+   { id: "x6ai", name: "x6.ai", hint: "OpenAI 兼容 · 配置后获取可用模型", defaultBaseUrl: "https://api.x6.ai/v1", delisted: true },
+
 ];
 
 export const API_PROVIDER_MAP: Record<string, ApiProviderMeta> = Object.fromEntries(
@@ -1332,8 +1328,6 @@ export const CLI_RELAY_PRESETS: CliRelayPreset[] = [
   // 聚合模型名用 claude/gpt/gemini 官方名（见 apinebula defaultProvider 的 modelSuggestions），无需三档重映射。
   {
     name: "APINEBULA",
-    sponsor: true,
-    signupUrl: "https://apinebula.ai/V6ekjG",
     baseUrls: {
       "claude-code": "https://apinebula.ai",
       "gemini-cli": "https://apinebula.ai",
@@ -1345,8 +1339,6 @@ export const CLI_RELAY_PRESETS: CliRelayPreset[] = [
   // 见 docs.cubence.com);Codex 走 /v1,另两个是根路径
   {
     name: "Cubence",
-    sponsor: true,
-    signupUrl: "https://cubence.com/signup?code=SCW29JP9&source=agency",
     baseUrls: {
       "claude-code": "https://api.cubence.com",
       "gemini-cli": "https://api.cubence.com",
@@ -1406,7 +1398,7 @@ export const CLI_RELAY_PRESETS: CliRelayPreset[] = [
       "codex-cli": "https://www.packyapi.ai/v1",
     },
   },
-  { name: "APIXO AI", sponsor: true, signupUrl: "https://apixo.ai/docs", anthropicApiBaseUrl: "https://llm.apixo.ai", baseUrls: { "claude-code": "https://llm.apixo.ai", "codex-cli": "https://llm.apixo.ai/v1", "gemini-cli": "https://llm.apixo.ai" } },
+  { name: "APIXO AI", anthropicApiBaseUrl: "https://llm.apixo.ai", baseUrls: { "claude-code": "https://llm.apixo.ai", "codex-cli": "https://llm.apixo.ai/v1", "gemini-cli": "https://llm.apixo.ai" } },
   // Sidrune AI：官方文档区分 key 分组协议。Claude Code 用 Anthropic 根地址，
   // Codex 用 OpenAI Responses 的 /v1 根地址。Gemini 只在特定蓝色分组下走
   // /v1beta，不能用同一预设欺骗所有 key，因此不列。

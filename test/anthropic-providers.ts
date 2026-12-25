@@ -129,11 +129,11 @@ function providerOrder(): string[] {
 }
 
 // 已下架的赞助商（按下架先后）：退到 Studio 列表末位组、摘掉官网卡片与推广链接，但保留为可用供应商。
-const DELISTED = ['duoyuanx', 'rootflowai', 'ccsub', 'aicodemirror', 'fluxionai'];
+const DELISTED = ['duoyuanx', 'rootflowai', 'ccsub', 'aicodemirror', 'fluxionai', 'apinebula', 'modelgo', 'cubence', 'apixo', 'apixo-media', 'beichenapi', 'x6ai'];
 
-test('Studio 供应商列表：旗舰 APINEBULA 打头', () => {
+test('Studio 供应商列表：在架赞助商 AstraFlow 保留', () => {
   const order = providerOrder();
-  assert(order[0] === 'apinebula', `首位应是旗舰赞助商，实际 ${order[0]}`);
+  assert(order.includes('astraflow'), 'AstraFlow 仍在架，供应商列表里应有它');
 });
 
 test('下架的赞助商退到末位组，但仍在注册表里（已配 key 的用户照常能用）', () => {
@@ -160,17 +160,18 @@ test('AICodeMirror 下架：CLI 中转预设与返利链接一并摘除', () => 
 
 test('官网赞助商页：旗舰打头；已下架的不再出现', () => {
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids.join(',') === 'apinebula,modelgo,thordata,cubence,astraflow,apixo,beichenapi,x6ai', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
+  assert(ids.join(',') === 'astraflow', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
   // 下架就要摘干净：赞助商页是"谁在付钱"的名单，留着等于替已经结束的合作继续曝光
   for (const gone of DELISTED) {
     assert(!ids.includes(gone), `${gone} 赞助已下架，不该还在官网赞助商页：${ids.join(' → ')}`);
   }
 });
 
-test('官网赞助商页：北辰 API 和 x6.ai 保留末两席', () => {
+test('官网赞助商页：2026-12-25 下架的七家都不再出现', () => {
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids[ids.length - 1] === 'x6ai', `末位应为 x6ai，实际顺序：${ids.join(' → ')}`);
-  assert(ids.indexOf('beichenapi') === ids.length - 2, '北辰 API 应紧邻 x6.ai');
+  for (const gone of ['apinebula', 'modelgo', 'cubence', 'x6ai', 'thordata', 'apixo', 'beichenapi']) {
+    assert(!ids.includes(gone), `${gone} 赞助已下架，不该还在官网赞助商页：${ids.join(' → ')}`);
+  }
 });
 
 test('CLI 中转商卡片按实际端点写"支持哪几个 CLI"，不写死三个', () => {
