@@ -27,7 +27,7 @@
 ## ❤️ 赞助商 &nbsp;<sub>🙏 想出现在这里？联系 **jnMetaCode@qq.com** 赞助</sub>
 
 <a href="https://modelgo.ai/?utm_source=agency-orchestrator&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=agency-orchestrator&amp;ad_group_id=readme">
-  <img src="https://github.com/user-attachments/assets/aaab84f7-aac8-46f0-ab22-d00ccd42e601" alt="ModelGo 企业级大模型 API 平台" width="100%">
+  <img src="./docs/sponsors/modelgo-zh.png" alt="ModelGo 企业级大模型 API 平台" width="100%">
 </a>
 
 感谢 [ModelGo](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) 对本项目的旗舰赞助！ModelGo 是稳定的企业级 AI 大模型 API 平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等最新主流模型，兼容 OpenAI 与 Anthropic 协议。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。
@@ -36,7 +36,26 @@
 
 ---
 
-[APINEBULA](https://apinebula.ai/V6ekjG) · [Cubence](https://cubence.com/signup?code=SCW29JP9&source=agency) · [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)
+### 标准赞助商
+
+<table>
+  <tr>
+    <td width="240" align="center">
+      <a href="https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&amp;ytag=geo_waituo_agencyorchestrator">
+        <img src="./assets/sponsors/astraflow.jpg" alt="星图 AstraFlow Logo" width="133"><br>
+        <strong>星图 AstraFlow</strong>
+      </a>
+    </td>
+    <td>
+      <p>感谢<a href="https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&amp;ytag=geo_waituo_agencyorchestrator">星图AstraFlow</a>赞助本项目！星图AstraFlow由UCloud上市公司出品，聚合MiniMax-H3、Seedance-2.5等主流视频生成模型，文案生成与视频生成一个平台全搞定，耗费多端注册、多处对接。支持DeepSeek V4.1、Kimi K3、Qwen 3.8 Max、GLM 5.3、GPT-6、Claude等200+主流大模型，新模型上线当天即可接入。按按键等级，调用明细全程可查，费用透明可控。🎁<strong>新用户通过<a href="https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&amp;ytag=geo_waituo_agencyorchestrator">专属链接</a>注册，即可领取25元算力金，开箱即用！</strong></p>
+      <p><strong>企业接入｜</strong>完成企业认证后，若前端接入需求，可联系平台咨询具体事项。</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+[APINEBULA](https://apinebula.ai/V6ekjG) · [Cubence](https://cubence.com/signup?code=SCW29JP9&source=agency)
 
 ---
 
