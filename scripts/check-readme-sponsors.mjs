@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Local: node scripts/check-readme-sponsors.mjs
 // After pushing: node scripts/check-readme-sponsors.mjs --remote [--ref main]
-// Remote checks follow the same /raw/<ref>/ path as GitHub-rendered READMEs.
+// Remote checks fetch actual image sources; relative paths use GitHub rendering rules.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -37,8 +37,9 @@ for (const [readme, expectedImages] of Object.entries(expected)) {
       .map(([, name, value]) => [name.toLowerCase(), value]));
     assert.ok(attrs.alt?.trim(), `${readme}: image alt text missing`);
     assert.ok(attrs.width, `${readme}: image width missing`);
-    assert.ok(attrs.src?.startsWith("./assets/sponsors/"), `${readme}: use repository sponsor assets`);
-    const path = attrs.src.slice(2);
+    const pinned = attrs.src?.match(/^https:\/\/raw\.githubusercontent\.com\/jnMetaCode\/agency-orchestrator\/([a-f0-9]{7,40})\/(assets\/sponsors\/[^?#]+)$/);
+    assert.ok(pinned || attrs.src?.startsWith("./assets/sponsors/"), `${readme}: use repository assets or a pinned repository image`);
+    const path = pinned ? pinned[2] : attrs.src.slice(2);
     const absolute = resolve(root, path);
     assert.ok(absolute.startsWith(`${root}${sep}`), `${readme}: path escapes repository`);
     const bytes = readFileSync(absolute);
@@ -49,7 +50,7 @@ for (const [readme, expectedImages] of Object.entries(expected)) {
     if (jpeg) assert.equal(bytes.readUInt16BE(bytes.length - 2), 0xffd9, `${path}: truncated JPEG`);
     if (png) assert.ok(bytes.subarray(-12).equals(Buffer.from("0000000049454e44ae426082", "hex")), `${path}: truncated PNG`);
     paths.push(path);
-    checks.push({ path, bytes });
+    checks.push({ path, bytes, source: pinned ? attrs.src : null });
     console.log(`PASS local ${readme}: ${path} (${bytes.length} bytes)`);
   }
   assert.deepEqual(paths, expectedImages, `${readme}: sponsor assets changed unexpectedly`);
@@ -57,8 +58,8 @@ for (const [readme, expectedImages] of Object.entries(expected)) {
 }
 
 if (remote) {
-  for (const { path, bytes } of checks) {
-    const url = `https://github.com/jnMetaCode/agency-orchestrator/raw/${ref}/${path}`;
+  for (const { path, bytes, source } of checks) {
+    const url = source || `https://github.com/jnMetaCode/agency-orchestrator/raw/${ref}/${path}`;
     const downloaded = execFileSync("curl", [
       "--fail", "--silent", "--show-error", "--location",
       "--retry", "2", "--connect-timeout", "10", "--max-time", "20", url,
