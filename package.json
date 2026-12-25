@@ -112,7 +112,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.52.0",
-    "@modelcontextprotocol/sdk": "^1.28.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "agency-agents-zh": "^1.4.0",
     "html-to-docx": "^1.8.0",
     "js-yaml": "^4.1.0",
