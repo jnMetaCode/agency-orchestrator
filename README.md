@@ -27,7 +27,7 @@
 ## ❤️ 赞助商 &nbsp;<sub>🙏 想出现在这里？联系 **jnMetaCode@qq.com** 赞助</sub>
 
 <a href="https://modelgo.ai/?utm_source=agency-orchestrator&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=agency-orchestrator&amp;ad_group_id=readme">
-  <img src="https://raw.githubusercontent.com/jnMetaCode/agency-orchestrator/c237bd4bcf165395edeac04deb70c5d631bc80bf/assets/sponsors/modelgo-zh.jpg" alt="ModelGo 企业级大模型 API 平台" width="100%">
+  <img src="./assets/sponsors/modelgo-zh.jpg" alt="ModelGo 企业级大模型 API 平台" width="100%">
 </a>
 
 感谢 [ModelGo](https://modelgo.ai/?utm_source=agency-orchestrator&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-orchestrator&ad_group_id=readme) 对本项目的旗舰赞助！ModelGo 是稳定的企业级 AI 大模型 API 平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等最新主流模型，兼容 OpenAI 与 Anthropic 协议。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。
@@ -42,7 +42,7 @@
   <tr>
     <td width="240" align="center">
       <a href="https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&amp;ytag=geo_waituo_agencyorchestrator">
-        <img src="https://raw.githubusercontent.com/jnMetaCode/agency-orchestrator/c237bd4bcf165395edeac04deb70c5d631bc80bf/assets/sponsors/astraflow.jpg" alt="星图 AstraFlow Logo" width="133"><br>
+        <img src="./assets/sponsors/astraflow.jpg" alt="星图 AstraFlow Logo" width="133"><br>
         <strong>星图 AstraFlow</strong>
       </a>
     </td>
