@@ -160,16 +160,16 @@ test('AICodeMirror 下架：CLI 中转预设与返利链接一并摘除', () => 
 
 test('官网赞助商页：旗舰打头；已下架的不再出现', () => {
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids.join(',') === 'apinebula,modelgo,cubence,astraflow,x6ai,a6api', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
+  assert(ids.join(',') === 'apinebula,modelgo,cubence,astraflow,x6ai,a6api,modelflare', `官网赞助名单与预期不符，实际顺序：${ids.join(' → ')}`);
   // 下架就要摘干净：赞助商页是"谁在付钱"的名单，留着等于替已经结束的合作继续曝光
   for (const gone of DELISTED) {
     assert(!ids.includes(gone), `${gone} 赞助已下架，不该还在官网赞助商页：${ids.join(' → ')}`);
   }
 });
 
-test('官网赞助商页：新上架的 A6API 紧随 x6.ai 排在末位', () => {
+test('官网赞助商页：新上架的 Modelflare 紧随 A6API 排在末位', () => {
   const ids = [...sponsorsSrc.matchAll(/^    id: "([\w-]+)"/gm)].map((m) => m[1]);
-  assert(ids.slice(-2).join(',') === 'x6ai,a6api', `末两位应为 x6.ai → A6API，实际顺序：${ids.join(' → ')}`);
+  assert(ids.slice(-2).join(',') === 'a6api,modelflare', `末两位应为 A6API → Modelflare，实际顺序：${ids.join(' → ')}`);
 });
 
 test('CLI 中转商卡片按实际端点写"支持哪几个 CLI"，不写死三个', () => {

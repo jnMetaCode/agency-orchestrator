@@ -1,5 +1,6 @@
 import type { Language } from "@/i18n/translations";
 import a6apiLogo from "../../../assets/sponsors/a6api.jpg";
+import modelflareLogo from "../../../assets/sponsors/modelflare.png";
 
 /**
  * 赞助商数据。
@@ -186,6 +187,31 @@ export const sponsors: Sponsor[] = [
     perk: {
       zh: "每天免费 1000 万 Token",
       en: "10M free tokens daily",
+    },
+  },
+  {
+    id: "modelflare",
+    name: "Modelflare",
+    badge: "MF",
+    logo: modelflareLogo,
+    logoShape: "wide",
+    url: "https://modelflare.dev/sign-up?utm_source=github&utm_campaign=agency-orchestrator",
+    tier: "standard",
+    tagline: {
+      zh: "200+ 文本、图像和视频模型",
+      en: "200+ text, image and video models",
+    },
+    description: {
+      zh: "Modelflare 由美国 Havenbyte LLC 运营，主打满血稳定不掺水，可低成本使用 GPT、Claude、Gemini、Grok 及图片、视频等 200+ 模型。指定 OpenAI 分组提供 65% / 75% / 85% 每日缓存命中率保障，支持 24 小时无理由退款。单笔充值 US$20 可解锁 GPT 0.015 倍特惠分组，单笔充值 US$50 可解锁 Claude 0.1 倍特惠分组。",
+      en: "Operated by US-based Havenbyte LLC, Modelflare offers low-cost access to 200+ models, including GPT, Claude, Gemini, Grok, and image and video models. Selected OpenAI groups guarantee daily cache hit rates of 65%, 75% or 85%. Refunds are available within 24 hours, no questions asked. A single US$20 top-up unlocks the GPT group at 0.015× pricing. A single US$50 top-up unlocks the Claude group at 0.1× pricing.",
+    },
+    perk: {
+      zh: "专属链接注册即送 US$0.25",
+      en: "US$0.25 via our signup link",
+    },
+    enterpriseAccess: {
+      zh: "支持全球（含中国大陆）正规商务合作及企业咨询。",
+      en: "Business partnerships and enterprise consultations are available worldwide, including mainland China.",
     },
   },
 ];

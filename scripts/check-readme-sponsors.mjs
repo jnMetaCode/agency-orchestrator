@@ -21,7 +21,7 @@ for (let i = 0; i < args.length; i++) {
 assert.match(ref, /^[a-zA-Z0-9._/-]+$/, "Invalid Git ref");
 
 const expected = {
-  "README.md": ["assets/sponsors/modelgo-zh.jpg", "assets/sponsors/astraflow.jpg", "assets/sponsors/a6api.jpg"],
+  "README.md": ["assets/sponsors/modelgo-zh.jpg", "assets/sponsors/astraflow.jpg", "assets/sponsors/a6api.jpg", "assets/sponsors/modelflare.png"],
   "README.en.md": ["assets/sponsors/modelgo-en.jpg"],
 };
 const checks = [];
