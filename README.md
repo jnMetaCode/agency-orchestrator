@@ -51,6 +51,20 @@
       <p><strong>企业接入｜</strong>完成企业认证后，若前端接入需求，可联系平台咨询具体事项。</p>
     </td>
   </tr>
+  <tr>
+    <td width="240" align="center">
+      <a href="https://a6api.ai/?auth=register&amp;aff=MSfe">
+        <img src="./assets/sponsors/a6api.jpg" alt="A6 Token 交易所" width="210"><br>
+        <strong>A6API</strong>
+      </a>
+    </td>
+    <td>
+      <p>感谢 <a href="https://a6api.ai/?auth=register&amp;aff=MSfe">A6API</a> 赞助本项目！<strong>AI Token 交易平台 · Token 界的拼多多</strong></p>
+      <p>🛒 万家竞价，一站比价，GPT 倍率低至 0.01。一个 API Key 即可调用多种模型，智能路由根据速度和价格自动选择渠道。</p>
+      <p>🛡️ 平台严查模型掺水、假冒和 Token 虚标，承诺<strong>假一赔十</strong>。</p>
+      <p>🎁 <strong>通过<a href="https://a6api.ai/?auth=register&amp;aff=MSfe">专属链接注册</a>，每天免费使用 1000 万 Token，额度每日刷新。每邀请 1 位好友注册，再送 1000 万 Token，邀请奖励永不过期！</strong></p>
+    </td>
+  </tr>
 </table>
 
 ---

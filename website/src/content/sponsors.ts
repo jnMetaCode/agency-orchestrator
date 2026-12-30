@@ -1,4 +1,5 @@
 import type { Language } from "@/i18n/translations";
+import a6apiLogo from "../../../assets/sponsors/a6api.jpg";
 
 /**
  * 赞助商数据。
@@ -145,6 +146,27 @@ export const sponsors: Sponsor[] = [
     },
   },
 
+  {
+    id: "a6api",
+    name: "A6API",
+    badge: "A6",
+    logo: a6apiLogo,
+    logoShape: "wide",
+    url: "https://a6api.ai/?auth=register&aff=MSfe",
+    tier: "standard",
+    tagline: {
+      zh: "AI Token 交易平台",
+      en: "AI token marketplace",
+    },
+    description: {
+      zh: "A6API 让你一站比价，用一个 API Key 调用多种模型。智能路由根据速度和价格自动选择渠道，GPT 倍率低至 0.01。平台严查模型掺水、假冒和 Token 虚标，承诺假一赔十。每天免费使用 1000 万 Token，额度每日刷新。每邀请 1 位好友注册，再送 1000 万 Token，邀请奖励永不过期！",
+      en: "Compare providers and access multiple models with one A6API key. Smart routing weighs speed and price, with GPT pricing multipliers as low as 0.01×. A6API checks for model substitutions and inflated token counts and promises tenfold compensation for counterfeit models. Get 10 million free tokens each day, plus 10 million more for every friend who signs up. Referral rewards never expire.",
+    },
+    perk: {
+      zh: "每天免费 1000 万 Token",
+      en: "10M free tokens daily",
+    },
+  },
   {
     id: "x6ai",
     name: "x6.ai",
