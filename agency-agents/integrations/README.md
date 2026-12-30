@@ -16,6 +16,7 @@ supported agentic coding tools.
 - **[Windsurf](#windsurf)** — `.windsurfrules` in `windsurf/`
 - **[Kimi Code](#kimi-code)** — YAML agent specs in `kimi/`
 - **[Qwen Code](#qwen-code)** — project-scoped `.md` SubAgents in `.qwen/agents/`
+- **[Floo](#floo)** — remote MCP server for shipping and running apps in `floo/`
 
 ## Quick Install
 
@@ -238,3 +239,18 @@ cd /your/project && /path/to/agency-agents/scripts/install.sh --tool qwen
 ```
 
 See [qwen/README.md](qwen/README.md) for details.
+
+---
+
+## Floo
+
+Floo is a remote MCP server that lets agents ship and run production web
+apps: hosting, Postgres, auth, scheduled jobs, and storage, all managed
+through MCP. There is nothing to install; register the server in your MCP
+client config with your Floo API key in the `FLOO_KEY` environment variable.
+
+```bash
+./integrations/floo/setup.sh
+```
+
+See [floo/README.md](floo/README.md) for details.
