@@ -9,8 +9,9 @@
  *   - **stdin 必须写完就关**：stdin 是管道且不关，它会一直等（4 分钟都不退出）；写入内容后 end()，
  *     它把 stdin 内容并进消息，模型能看到 —— 长角色提示词走 stdin 没问题。stdin 'ignore' 时 3~5s 退出。
  *   - `-m` 的格式是 `provider/model`（如 `agnes/agnes-2.0-flash`），留空用它配置里的默认模型。
- *   - 它是 agentic 工具，没有关工具的开关。每次调用用 `--dir` 指到一个空的临时目录，跑完删掉——
- *     模型就算想写文件也落不到用户项目里。
+ *   - 它是 agentic 工具，没有关工具的开关。每次调用把子进程 cwd 指到一个空的临时目录，跑完删掉——
+ *     模型就算想写文件也落不到用户项目里。不传 `--dir`：有的 opencode 版本 `run` 不认它，
+ *     直接报 `Unrecognized flag: --dir` 退出（#204）；cwd 在各版本都是它的工作目录。
  *   - 没有 `-s` 之类的系统提示词参数，角色走基类的 `<system>…</system>` 包装。
  */
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -43,12 +44,13 @@ export class OpenCodeCLIConnector extends CLIBaseConnector {
       supportsStdin: true,
       buildArgs: (prompt: string, config: LLMConfig) => [...commonArgs(config), prompt],
       buildStdinArgs: (config: LLMConfig) => [...commonArgs(config), STDIN_PROMPT],
+      spawnCwd: (config: LLMConfig) => (config as any).__opencode_dir,
       parseOutput: parseOpenCodeJson,
       emptyOutputHint: '排查：终端跑 `opencode run "说 你好"` 看是否已配好供应商（opencode auth login）；-m 要写成 provider/model。',
     });
   }
 
-  /** 每次在空临时目录里跑（--dir），跑完删掉——它的工具调用落不到用户项目。 */
+  /** 每次在空临时目录里跑（子进程 cwd），跑完删掉——它的工具调用落不到用户项目。 */
   override async chat(systemPrompt: string, userMessage: string, config: LLMConfig): Promise<LLMResult> {
     const sandbox = mkdtempSync(join(tmpdir(), 'ao-opencode-'));
     try {
@@ -61,8 +63,6 @@ export class OpenCodeCLIConnector extends CLIBaseConnector {
 
 function commonArgs(config: LLMConfig): string[] {
   const args = ['run', '--format', 'json'];
-  const dir = (config as any).__opencode_dir;
-  if (dir) args.push('--dir', dir);
   if (config.model && config.model !== 'opencode-cli') args.push('-m', config.model);
   return args;
 }
